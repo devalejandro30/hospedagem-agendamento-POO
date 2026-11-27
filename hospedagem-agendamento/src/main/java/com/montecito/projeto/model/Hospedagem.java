@@ -89,6 +89,10 @@ public class Hospedagem {
         return faturas;
     }
 
+    public LocalDateTime getDataHoraSaidaEfetiva(){
+        return dataHoraSaidaReal != null ? dataHoraSaidaReal : dataHoraSaidaPrevista;
+    }
+
     @Override
     public String toString() {
         return "Número = " + id +

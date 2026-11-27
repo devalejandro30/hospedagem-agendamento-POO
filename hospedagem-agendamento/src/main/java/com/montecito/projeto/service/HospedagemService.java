@@ -28,7 +28,7 @@ public class HospedagemService {
         }
 
         for (Hospedagem existente : hospedagemDao.recuperarPorAcomodacao(hospedagem.getAcomodacao())) {
-            boolean conflita = hospedagem.getDataHoraEntPrevista().isBefore(existente.getDataHoraSaidaPrevista())
+            boolean conflita = hospedagem.getDataHoraEntPrevista().isBefore(existente.getDataHoraSaidaEfetiva())
                     && hospedagem.getDataHoraSaidaPrevista().isAfter(existente.getDataHoraEntPrevista());
             if (conflita)
                 throw new AcomodacaoIndisponivelException("Acomodacao indisponivel");

@@ -8,14 +8,14 @@ import com.montecito.projeto.exception.AcomodacaoJaExisteException;
 import com.montecito.projeto.exception.DadosInvalidosException;
 import com.montecito.projeto.model.Acomodacao;
 import com.montecito.projeto.model.Hospedagem;
-import com.montecito.projeto.util.FabricaDeDaos;
+import com.montecito.projeto.util.FabricaDeObjetos;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 public class AcomodacaoService {
-    AcomodacaoDao acomodacaoDao = FabricaDeDaos.getDao(AcomodacaoDao.class);
-    HospedagemDao hospedagemDao = FabricaDeDaos.getDao(HospedagemDao.class);
+    AcomodacaoDao acomodacaoDao = FabricaDeObjetos.getInstance(AcomodacaoDao.class);
+    HospedagemDao hospedagemDao = FabricaDeObjetos.getInstance(HospedagemDao.class);
 
     public Acomodacao cadastrar (Acomodacao acomodacao){
         var num = acomodacao.getNumDoQuarto();

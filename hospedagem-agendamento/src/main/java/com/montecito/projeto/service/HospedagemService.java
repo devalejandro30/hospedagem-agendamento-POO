@@ -4,14 +4,14 @@ import com.montecito.projeto.dao.HospedagemDao;
 import com.montecito.projeto.exception.*;
 import com.montecito.projeto.model.Cliente;
 import com.montecito.projeto.model.Hospedagem;
-import com.montecito.projeto.util.FabricaDeDaos;
+import com.montecito.projeto.util.FabricaDeObjetos;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 public class HospedagemService {
 
-    HospedagemDao hospedagemDao =  FabricaDeDaos.getDao(HospedagemDao.class);
+    HospedagemDao hospedagemDao =  FabricaDeObjetos.getInstance(HospedagemDao.class);
     ConsumoService consumoService = new ConsumoService();
 
     public Hospedagem cadastrar(Hospedagem hospedagem){

@@ -7,10 +7,12 @@ public class Cliente {
     @Id
     private int id;
     private String nome;
+    private String cpf;
     private String endereco;
 
-    public Cliente(String nome, String endereco) {
+    public Cliente(String nome, String endereco, String cpf) {
         this.nome = nome;
+        this.cpf = cpf;
         this.endereco = endereco;
     }
 
@@ -38,10 +40,21 @@ public class Cliente {
         this.endereco = endereco;
     }
 
+    public String getCpf() {
+        return cpf;
+    }
+
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
+    }
+
     @Override
     public String toString() {
-        return "Número = " + id +
-                "  Nome = " + nome +
-                "  Endereço = " + endereco;
+        return "Cliente{" +
+                "id=" + id +
+                ", nome='" + nome + '\'' +
+                ", cpf='" + cpf + '\'' +
+                ", endereco='" + endereco + '\'' +
+                '}';
     }
 }

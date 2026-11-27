@@ -3,12 +3,12 @@ package com.montecito.projeto.service;
 import com.montecito.projeto.dao.ProdutoDao;
 import com.montecito.projeto.exception.DadosInvalidosException;
 import com.montecito.projeto.model.Produto;
-import com.montecito.projeto.util.FabricaDeDaos;
+import com.montecito.projeto.util.FabricaDeObjetos;
 
 import java.util.List;
 
 public class ProdutoService {
-    ProdutoDao produtoDao = FabricaDeDaos.getDao(ProdutoDao.class);
+    ProdutoDao produtoDao = FabricaDeObjetos.getInstance(ProdutoDao.class);
 
     public Produto cadastrar(Produto produto){
         if ((produto.getNome() == null || produto.getNome().isBlank())){

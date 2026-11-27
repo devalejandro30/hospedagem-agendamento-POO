@@ -5,14 +5,14 @@ import com.montecito.projeto.dao.HospedagemDao;
 import com.montecito.projeto.exception.ClienteComHospedagemException;
 import com.montecito.projeto.exception.DadosInvalidosException;
 import com.montecito.projeto.model.Cliente;
-import com.montecito.projeto.util.FabricaDeDaos;
+import com.montecito.projeto.util.FabricaDeObjetos;
 
 import java.util.List;
 
 public class ClienteService {
     // injeção de dependência
-    ClienteDao clienteDao = FabricaDeDaos.getDao(ClienteDao.class);
-    HospedagemDao hospedagemDao = FabricaDeDaos.getDao(HospedagemDao.class);
+    ClienteDao clienteDao = FabricaDeObjetos.getInstance(ClienteDao.class);
+    HospedagemDao hospedagemDao = FabricaDeObjetos.getInstance(HospedagemDao.class);
 
     public Cliente cadastrar(Cliente cliente) {
         if (cliente.getNome() == null || cliente.getNome().isBlank())

@@ -1,11 +1,17 @@
 package com.montecito.projeto;
 
+import com.montecito.projeto.dao.AcomodacaoDao;
+import com.montecito.projeto.dao.ClienteDao;
+import com.montecito.projeto.dao.HospedagemDao;
+import com.montecito.projeto.dao.ProdutoDao;
 import com.montecito.projeto.model.*;
 import com.montecito.projeto.service.*;
 import com.montecito.projeto.util.FabricaDeObjetos;
 import corejava.Console;
 
+import java.io.*;
 import java.time.LocalDateTime;
+import java.util.Map;
 
 public class Principal {
 
@@ -29,8 +35,8 @@ public class Principal {
         while (continua) {
             System.out.println('\n' + "1. Tratar Clientes");
             System.out.println("2. Tratar Acomodações");
-            System.out.println("3. Tratar Produtos");
-            System.out.println("4. Tratar Hospedagens");
+            System.out.println("3. Tratar Hospedagens");
+            System.out.println("4. Tratar Produtos");
             System.out.println("5. Sair");
 
             int opcao = Console.readInt('\n' + "Digite um número entre 1 e 5:");
@@ -38,50 +44,62 @@ public class Principal {
             switch (opcao) {
                 case 1 -> principalCliente.principal();
                 case 2 -> principalAcomodacao.principal();
-                case 3 -> principalProduto.principal();
-                case 4 -> principalHospedagem.principal();
-                case 5 -> continua = false;
+                case 3 -> principalHospedagem.principal();
+                case 4 -> principalProduto.principal();
+                case 5 -> {
+                    salvarDados();
+                    continua = false;
+                }
                 default -> System.out.println('\n' + "Opção inválida!");
             }
         }
     }
 
     private static void recuperarDados() {
+        ClienteDao clienteDao = FabricaDeObjetos.getInstance(ClienteDao.class);
+        AcomodacaoDao acomodacaoDao = FabricaDeObjetos.getInstance(AcomodacaoDao.class);
+        ProdutoDao produtoDao = FabricaDeObjetos.getInstance(ProdutoDao.class);
+        HospedagemDao hospedagemDao = FabricaDeObjetos.getInstance(HospedagemDao.class);
 
-        ClienteService clienteService = FabricaDeObjetos.getInstance(ClienteService.class);
-        AcomodacaoService acomodacaoService = FabricaDeObjetos.getInstance(AcomodacaoService.class);
-        ProdutoService produtoService = FabricaDeObjetos.getInstance(ProdutoService.class);
-        HospedagemService hospedagemService = FabricaDeObjetos.getInstance(HospedagemService.class);
-        ConsumoService consumoService = FabricaDeObjetos.getInstance(ConsumoService.class);
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("dados.dat"))) {
+            clienteDao.setMap((Map<Integer, Cliente>) ois.readObject());
+            clienteDao.setContador(ois.readInt());
 
-        Cliente ana = clienteService.cadastrar(new Cliente("Ana", "12321", "Rua A, 10"));
-        Cliente bruno = clienteService.cadastrar(new Cliente("Bruno","123134","Rua B, 20"));
+            acomodacaoDao.setMap((Map<Integer, Acomodacao>) ois.readObject());
+            acomodacaoDao.setContador(ois.readInt());
 
+            produtoDao.setMap((Map<Integer, Produto>) ois.readObject());
+            produtoDao.setContador(ois.readInt());
 
-        Acomodacao q101 = acomodacaoService.cadastrar(new Acomodacao(101, 150.0));
-        Acomodacao q102 = acomodacaoService.cadastrar(new Acomodacao(102, 200.0));
-        acomodacaoService.cadastrar(new Acomodacao(103, 320.0));
+            hospedagemDao.setMap((Map<Integer, Hospedagem>) ois.readObject());
+            hospedagemDao.setContador(ois.readInt());
+        } catch (FileNotFoundException e) {
+            System.out.println("Arquivo dados.dat não encontrado. Será criado.");
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
-        Produto agua = produtoService.cadastrar(new Produto(5.0, "Água"));
-        Produto refrigerante = produtoService.cadastrar(new Produto(8.0, "Refrigerante"));
-        produtoService.cadastrar(new Produto(25.0, "Café da manhã"));
+    private static void salvarDados() {
+        ClienteDao clienteDao = FabricaDeObjetos.getInstance(ClienteDao.class);
+        AcomodacaoDao acomodacaoDao = FabricaDeObjetos.getInstance(AcomodacaoDao.class);
+        ProdutoDao produtoDao = FabricaDeObjetos.getInstance(ProdutoDao.class);
+        HospedagemDao hospedagemDao = FabricaDeObjetos.getInstance(HospedagemDao.class);
 
-        LocalDateTime agora = LocalDateTime.now();
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("dados.dat"))) {
+            oos.writeObject(clienteDao.getMap());
+            oos.writeInt(clienteDao.getContador());
 
+            oos.writeObject(acomodacaoDao.getMap());
+            oos.writeInt(acomodacaoDao.getContador());
 
-        Hospedagem h1 = hospedagemService.cadastrar(
-                new Hospedagem(ana, q101, agora.minusDays(1), agora.plusDays(2)));
-        hospedagemService.fazerCheckIn(h1);
+            oos.writeObject(produtoDao.getMap());
+            oos.writeInt(produtoDao.getContador());
 
-
-        consumoService.cadastrar(h1, new Consumo(1, agua));
-        consumoService.cadastrar(h1, new Consumo(2, refrigerante));
-
-
-        hospedagemService.cadastrar(
-                new Hospedagem(bruno, q101, agora.plusDays(3), agora.plusDays(5)));
-
-        hospedagemService.cadastrar(
-                new Hospedagem(ana, q102, agora.plusDays(5), agora.plusDays(8)));
+            oos.writeObject(hospedagemDao.getMap());
+            oos.writeInt(hospedagemDao.getContador());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

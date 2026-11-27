@@ -3,6 +3,7 @@ package com.montecito.projeto.service;
 import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.dao.ProdutoDao;
 import com.montecito.projeto.exception.DadosInvalidosException;
+import com.montecito.projeto.exception.EntidadeNaoEncontradaException;
 import com.montecito.projeto.model.Produto;
 import com.montecito.projeto.util.FabricaDeObjetos;
 
@@ -23,11 +24,17 @@ public class ProdutoService {
     }
 
     public Produto remover(Integer numero) {
-        return produtoDao.remover(numero);
+        return produtoDao.remover(numero)
+                .orElseThrow(()-> new EntidadeNaoEncontradaException(
+                    "Prduto de número"+ numero + "não encontrado"
+                ));
     }
 
     public Produto recuperar(Integer numero) {
-        return produtoDao.recuperar(numero);
+        return produtoDao.recuperar(numero)
+                .orElseThrow(()-> new EntidadeNaoEncontradaException(
+                        "Prduto de número"+ numero + "não encontrado"
+                ));
     }
 
     public List<Produto> recuperarTodos() {

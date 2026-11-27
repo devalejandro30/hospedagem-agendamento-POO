@@ -4,9 +4,11 @@ import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.dao.HospedagemDao;
 import com.montecito.projeto.exception.*;
 import com.montecito.projeto.model.Cliente;
+import com.montecito.projeto.model.Fatura;
 import com.montecito.projeto.model.Hospedagem;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 public class HospedagemService {
@@ -34,6 +36,7 @@ public class HospedagemService {
         return hospedagemDao.cadastrar(hospedagem);
     }
 
+    // entrada real
      public void fazerCheckIn(Hospedagem hospedagem){
         if (hospedagem.getDataHoraEntReal() != null){
             throw new CheckInInvalidoException("O check-in já foi realizado");
@@ -41,6 +44,7 @@ public class HospedagemService {
         hospedagem.setDataHoraEntReal(LocalDateTime.now());
      }
 
+     // saida real
     public void fazerCheckOut(Hospedagem hospedagem){
         if (hospedagem.getDataHoraEntReal() == null)
             throw new CheckOutInvalidoException("Não é possível fazer check-out sem check-in.");
@@ -65,13 +69,23 @@ public class HospedagemService {
 
 
     public double calcularValorTotal(Integer numero) {
-        var hospedagem = hospedagemDao.recuperar(numero);
-        if (hospedagem == null)
-            return 0;
+        Hospedagem h = hospedagemDao.recuperar(numero)
+                .orElseThrow(() -> new EntidadeNaoEncontradaException(
+                        "Hospedagem " + numero + " não encontrada."));
 
-        return hospedagem.getAcomodacao().getPrecoDaDiaria()
-                + consumoService.totalPorHospedagem(hospedagem);
+        LocalDateTime entrada = h.getDataHoraEntReal() != null
+                ? h.getDataHoraEntReal() : h.getDataHoraEntPrevista();
+        LocalDateTime saida = h.getDataHoraSaidaReal() != null
+                ? h.getDataHoraSaidaReal() : h.getDataHoraSaidaPrevista();
+
+        // calculando a dif entre as datas = diarias
+        long diarias = Math.max(1, ChronoUnit.DAYS.between(
+                entrada.toLocalDate(), saida.toLocalDate()));
+
+        return h.getAcomodacao().getPrecoDaDiaria() * diarias
+                + consumoService.totalPorHospedagem(h);
     }
+
 
     public List<Hospedagem> recuperarPorCliente(Cliente cliente){
         return hospedagemDao.recuperarPorCliente(cliente);
@@ -84,7 +98,21 @@ public class HospedagemService {
     }
 
     public Hospedagem recuperar(Integer numero) {
-        return hospedagemDao.recuperar(numero);
+        return hospedagemDao.recuperar(numero)
+                .orElseThrow(()-> new EntidadeNaoEncontradaException(
+                    "Hospedagem com número" + numero + "não encontrada"
+                ));
+    }
+
+    public double calcularTotalPago(Hospedagem h) {
+        return h.getFaturas().stream()
+                .mapToDouble(Fatura::getValorPago)
+                .sum();
+    }
+
+    public double calcularSaldo(Integer numero) {
+        Hospedagem h = recuperar(numero);
+        return calcularValorTotal(numero) - calcularTotalPago(h);
     }
 
     public List<Hospedagem> recuperarTodos() {

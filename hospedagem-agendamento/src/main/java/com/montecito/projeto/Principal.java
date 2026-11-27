@@ -2,17 +2,26 @@ package com.montecito.projeto;
 
 import com.montecito.projeto.model.*;
 import com.montecito.projeto.service.*;
+import com.montecito.projeto.util.FabricaDeObjetos;
 import corejava.Console;
 
 import java.time.LocalDateTime;
 
 public class Principal {
-    public static void main(String[] args) {
 
-        PrincipalCliente principalCliente = new PrincipalCliente();
-        PrincipalAcomodacao principalAcomodacao = new PrincipalAcomodacao();
-        PrincipalProduto principalProduto = new PrincipalProduto();
-        PrincipalHospedagem principalHospedagem = new PrincipalHospedagem();
+    private static PrincipalCliente principalCliente =
+        FabricaDeObjetos.getInstance(PrincipalCliente.class);
+
+    private static PrincipalAcomodacao principalAcomodacao =
+        FabricaDeObjetos.getInstance(PrincipalAcomodacao.class);
+
+    private static PrincipalProduto principalProduto =
+        FabricaDeObjetos.getInstance(PrincipalProduto.class);
+
+    private static PrincipalHospedagem principalHospedagem =
+            FabricaDeObjetos.getInstance(PrincipalHospedagem.class);
+
+    public static void main(String[] args) {
 
         popularDados();
 
@@ -38,14 +47,15 @@ public class Principal {
     }
 
     private static void popularDados() {
-        ClienteService clienteService = new ClienteService();
-        AcomodacaoService acomodacaoService = new AcomodacaoService();
-        ProdutoService produtoService = new ProdutoService();
-        HospedagemService hospedagemService = new HospedagemService();
-        ConsumoService consumoService = new ConsumoService();
 
-        Cliente ana = clienteService.cadastrar(new Cliente("Ana", "Rua A, 10"));
-        Cliente bruno = clienteService.cadastrar(new Cliente("Bruno", "Rua B, 20"));
+        ClienteService clienteService = FabricaDeObjetos.getInstance(ClienteService.class);
+        AcomodacaoService acomodacaoService = FabricaDeObjetos.getInstance(AcomodacaoService.class);
+        ProdutoService produtoService = FabricaDeObjetos.getInstance(ProdutoService.class);
+        HospedagemService hospedagemService = FabricaDeObjetos.getInstance(HospedagemService.class);
+        ConsumoService consumoService = FabricaDeObjetos.getInstance(ConsumoService.class);
+
+        Cliente ana = clienteService.cadastrar(new Cliente("Ana", "12321", "Rua A, 10"));
+        Cliente bruno = clienteService.cadastrar(new Cliente("Bruno","123134","Rua B, 20"));
 
 
         Acomodacao q101 = acomodacaoService.cadastrar(new Acomodacao(101, 150.0));

@@ -1,5 +1,6 @@
 package com.montecito.projeto;
 
+import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.exception.DadosInvalidosException;
 import com.montecito.projeto.model.Produto;
 import com.montecito.projeto.service.ProdutoService;
@@ -7,7 +8,10 @@ import corejava.Console;
 
 public class PrincipalProduto {
 
-    public static void principal() {
+    @Autowired
+    private ProdutoService produtoService;
+
+    public void principal() {
 
         ProdutoService produtoService = new ProdutoService();
 

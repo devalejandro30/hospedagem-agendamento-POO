@@ -1,5 +1,6 @@
 package com.montecito.projeto;
 
+import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.exception.AcomodacaoEmUsoException;
 import com.montecito.projeto.exception.AcomodacaoJaExisteException;
 import com.montecito.projeto.exception.DadosInvalidosException;
@@ -13,9 +14,10 @@ import java.time.format.DateTimeParseException;
 
 public class PrincipalAcomodacao {
 
-    public static void principal() {
+    @Autowired
+    private AcomodacaoService acomodacaoService;
 
-        AcomodacaoService acomodacaoService = new AcomodacaoService();
+    public void principal() {
 
         Acomodacao umaAcomodacao;
 

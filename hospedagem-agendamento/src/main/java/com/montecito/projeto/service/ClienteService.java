@@ -1,5 +1,6 @@
 package com.montecito.projeto.service;
 
+import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.dao.ClienteDao;
 import com.montecito.projeto.dao.HospedagemDao;
 import com.montecito.projeto.exception.ClienteComHospedagemException;
@@ -11,14 +12,19 @@ import java.util.List;
 
 public class ClienteService {
     // injeção de dependência
-    ClienteDao clienteDao = FabricaDeObjetos.getInstance(ClienteDao.class);
-    HospedagemDao hospedagemDao = FabricaDeObjetos.getInstance(HospedagemDao.class);
+
+    @Autowired
+    private ClienteDao clienteDao;
+    @Autowired
+    private HospedagemDao hospedagemDao;
 
     public Cliente cadastrar(Cliente cliente) {
         if (cliente.getNome() == null || cliente.getNome().isBlank())
             throw new DadosInvalidosException("O nome não pode ser vazio.");
         if (cliente.getEndereco() == null || cliente.getEndereco().isBlank())
             throw new DadosInvalidosException("O endereço não pode ser vazio.");
+        if (clienteDao.buscaPorCpf(cliente))
+            throw new DadosInvalidosException("Um cliente com esse CPF já foi cadastrado.");
 
         return clienteDao.cadastrar(cliente);
     }

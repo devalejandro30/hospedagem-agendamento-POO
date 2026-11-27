@@ -10,10 +10,11 @@ public class Cliente {
     private String cpf;
     private String endereco;
 
-    public Cliente(String nome, String endereco, String cpf) {
+    public Cliente(String nome, String cpf, String endereco) {
         this.nome = nome;
         this.cpf = cpf;
         this.endereco = endereco;
+
     }
 
     public int getId() {

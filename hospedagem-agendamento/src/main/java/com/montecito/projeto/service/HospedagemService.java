@@ -1,5 +1,6 @@
 package com.montecito.projeto.service;
 
+import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.dao.HospedagemDao;
 import com.montecito.projeto.exception.*;
 import com.montecito.projeto.model.Cliente;
@@ -11,8 +12,11 @@ import java.util.List;
 
 public class HospedagemService {
 
-    HospedagemDao hospedagemDao =  FabricaDeObjetos.getInstance(HospedagemDao.class);
-    ConsumoService consumoService = new ConsumoService();
+    @Autowired
+    private HospedagemDao hospedagemDao ;
+
+    @Autowired
+    private ConsumoService consumoService;
 
     public Hospedagem cadastrar(Hospedagem hospedagem){
         var entradaPrevista = hospedagem.getDataHoraEntPrevista();

@@ -1,5 +1,6 @@
 package com.montecito.projeto;
 
+import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.exception.ClienteComHospedagemException;
 import com.montecito.projeto.exception.DadosInvalidosException;
 import com.montecito.projeto.model.Cliente;
@@ -8,9 +9,10 @@ import corejava.Console;
 
 public class PrincipalCliente {
 
-    public static void principal() {
+    @Autowired
+    private ClienteService clienteService;
 
-        ClienteService clienteService = new ClienteService();
+    public void principal() {
 
         Cliente umCliente;
 
@@ -30,9 +32,10 @@ public class PrincipalCliente {
                 case 1 -> {    // Cadastrar
                     String nome = Console.readLine('\n' + "Digite o nome do cliente: ");
                     String endereco = Console.readLine("Digite o endereço do cliente: ");
+                    String cpf = Console.readLine("Digite o cpf do cliente: ");
 
                     try {
-                        clienteService.cadastrar(new Cliente(nome, endereco));
+                        clienteService.cadastrar(new Cliente(nome, cpf, endereco));
                         System.out.println('\n' + "Cliente cadastrado com sucesso!");
                     } catch (DadosInvalidosException e) {
                         System.out.println('\n' + e.getMessage());

@@ -34,8 +34,8 @@ public class FabricaDeObjetos {
                 }
                 map.put(tipo, obj);
 
-                for (Field campo : tipo.getDeclaredFields()){
-                    if (campo.isAnnotationPresent(Autowired.class)){
+                for (Field campo : tipo.getDeclaredFields()) {
+                    if (campo.isAnnotationPresent(Autowired.class)) {
                         campo.setAccessible(true);
                         campo.set(obj, FabricaDeObjetos.getInstance(campo.getType()));
                     }

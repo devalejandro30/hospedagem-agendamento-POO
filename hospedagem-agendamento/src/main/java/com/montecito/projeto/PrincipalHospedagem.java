@@ -1,5 +1,6 @@
 package com.montecito.projeto;
 
+import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.exception.*;
 import com.montecito.projeto.model.Acomodacao;
 import com.montecito.projeto.model.Cliente;
@@ -16,13 +17,22 @@ import java.util.List;
 
 public class PrincipalHospedagem {
 
-    private static final HospedagemService hospedagemService = new HospedagemService();
-    private static final ClienteService clienteService = new ClienteService();
-    private static final AcomodacaoService acomodacaoService = new AcomodacaoService();
-    private static final ProdutoService produtoService = new ProdutoService();
-    private static final ConsumoService consumoService = new ConsumoService();
+    @Autowired
+    private HospedagemService hospedagemService;
 
-    public static void principal() {
+    @Autowired
+    private  ClienteService clienteService;
+
+    @Autowired
+    private AcomodacaoService acomodacaoService;
+
+    @Autowired
+    private ProdutoService produtoService;
+
+    @Autowired
+    private ConsumoService consumoService;
+
+    public  void principal() {
 
         boolean continua = true;
         while (continua) {
@@ -61,7 +71,7 @@ public class PrincipalHospedagem {
 
     // ---------- operações ----------
 
-    private static void reservar() {
+    private void reservar() {
         Cliente cliente = clienteService.recuperar(
                 Console.readInt('\n' + "Digite o número do cliente: "));
         if (cliente == null) {
@@ -93,7 +103,7 @@ public class PrincipalHospedagem {
         }
     }
 
-    private static void fazerCheckIn() {
+    private void fazerCheckIn() {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
         if (hospedagem == null) return;
 
@@ -105,7 +115,7 @@ public class PrincipalHospedagem {
         }
     }
 
-    private static void fazerCheckOut() {
+    private void fazerCheckOut() {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
         if (hospedagem == null) return;
 
@@ -119,7 +129,7 @@ public class PrincipalHospedagem {
         }
     }
 
-    private static void cancelar() {
+    private void cancelar() {
         int numero = Console.readInt('\n' + "Digite o número da hospedagem que você deseja cancelar: ");
 
         try {
@@ -132,7 +142,7 @@ public class PrincipalHospedagem {
         }
     }
 
-    private static void registrarConsumo() {
+    private void registrarConsumo() {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
         if (hospedagem == null) return;
 
@@ -153,7 +163,7 @@ public class PrincipalHospedagem {
         }
     }
 
-    private static void listarConsumos() {
+    private void listarConsumos() {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
         if (hospedagem == null) return;
 
@@ -170,7 +180,7 @@ public class PrincipalHospedagem {
         }
     }
 
-    private static void calcularTotal() {
+    private void calcularTotal() {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
         if (hospedagem == null) return;
 
@@ -182,7 +192,7 @@ public class PrincipalHospedagem {
         System.out.println("Total      = " + Util.formatarMoeda(hospedagemService.calcularValorTotal(hospedagem.getId())));
     }
 
-    private static void listarTodas() {
+    private void listarTodas() {
         if (hospedagemService.vazio())
             System.out.println('\n' + "Não há hospedagens cadastradas.");
         else {
@@ -192,7 +202,7 @@ public class PrincipalHospedagem {
         }
     }
 
-    private static void listarAtivas() {
+    private void listarAtivas() {
         List<Hospedagem> ativas = hospedagemService.recuperarTodosAtivos();
 
         if (ativas.isEmpty())
@@ -204,7 +214,7 @@ public class PrincipalHospedagem {
         }
     }
 
-    private static void listarPorCliente() {
+    private void listarPorCliente() {
         Cliente cliente = clienteService.recuperar(
                 Console.readInt('\n' + "Digite o número do cliente: "));
         if (cliente == null) {
@@ -225,7 +235,7 @@ public class PrincipalHospedagem {
 
 
     // Lê o número e devolve a hospedagem, ou null (já avisando o usuário) se não existir
-    private static Hospedagem buscarHospedagem(String mensagem) {
+    private Hospedagem buscarHospedagem(String mensagem) {
         Hospedagem hospedagem = hospedagemService.recuperar(Console.readInt('\n' + mensagem));
 
         if (hospedagem == null)

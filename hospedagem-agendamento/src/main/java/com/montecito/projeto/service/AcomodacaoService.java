@@ -1,5 +1,6 @@
 package com.montecito.projeto.service;
 
+import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.dao.AcomodacaoDao;
 
 import com.montecito.projeto.dao.HospedagemDao;
@@ -14,8 +15,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class AcomodacaoService {
-    AcomodacaoDao acomodacaoDao = FabricaDeObjetos.getInstance(AcomodacaoDao.class);
-    HospedagemDao hospedagemDao = FabricaDeObjetos.getInstance(HospedagemDao.class);
+
+    @Autowired
+    private AcomodacaoDao acomodacaoDao;
+
+    @Autowired
+    private HospedagemDao hospedagemDao;
 
     public Acomodacao cadastrar (Acomodacao acomodacao){
         var num = acomodacao.getNumDoQuarto();

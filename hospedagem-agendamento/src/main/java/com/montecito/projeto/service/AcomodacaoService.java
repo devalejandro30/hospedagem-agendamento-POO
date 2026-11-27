@@ -7,9 +7,9 @@ import com.montecito.projeto.dao.HospedagemDao;
 import com.montecito.projeto.exception.AcomodacaoEmUsoException;
 import com.montecito.projeto.exception.AcomodacaoJaExisteException;
 import com.montecito.projeto.exception.DadosInvalidosException;
+import com.montecito.projeto.exception.EntidadeNaoEncontradaException;
 import com.montecito.projeto.model.Acomodacao;
 import com.montecito.projeto.model.Hospedagem;
-import com.montecito.projeto.util.FabricaDeObjetos;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -27,7 +27,7 @@ public class AcomodacaoService {
         if (acomodacaoDao.existeNumeroQuarto(num)) {
             throw new AcomodacaoJaExisteException("Essa acomodacao já existe");
         }
-        if (acomodacao.getPreco() <= 0) {
+        if (acomodacao.getPrecoDaDiaria() <= 0) {
             throw new DadosInvalidosException("Preço da acomodacao precisa ser maior que zero");
         }
 
@@ -35,16 +35,16 @@ public class AcomodacaoService {
     }
 
     public Acomodacao remover(Integer numero) throws AcomodacaoEmUsoException {
-        Acomodacao acomodacao = acomodacaoDao.recuperar(numero);
+        Acomodacao acomodacao = acomodacaoDao.recuperar(numero)
+                .orElseThrow(() -> new EntidadeNaoEncontradaException(
+                        "Acomodação com número " + numero + " não encontrada."));
 
-        if (acomodacao != null) {
-            for (Hospedagem h : hospedagemDao.recuperarPorAcomodacao(acomodacao)) {
-                if (h.getDataHoraSaidaReal() == null)
-                    throw new AcomodacaoEmUsoException("Acomodacao ja esta em uso ou tem reserva futura");
-            }
+        for (Hospedagem h : hospedagemDao.recuperarPorAcomodacao(acomodacao)) {
+            if (h.getDataHoraSaidaReal() == null)
+                throw new AcomodacaoEmUsoException("Acomodação já está em uso ou tem reserva futura");
         }
 
-        return acomodacaoDao.remover(numero);
+        return acomodacaoDao.remover(numero).orElseThrow();
     }
 
     public List<Acomodacao> listarAcomodacoesDisponiveis(LocalDateTime entrada, LocalDateTime saida) {
@@ -56,7 +56,10 @@ public class AcomodacaoService {
         }
 
     public Acomodacao recuperar(Integer numero) {
-        return acomodacaoDao.recuperar(numero);
+        return acomodacaoDao.recuperar(numero)
+                .orElseThrow(()-> new EntidadeNaoEncontradaException(
+                    "Acomodação com número ="+ numero + "não encontrada."
+                ));
     }
 
     public List<Acomodacao> recuperarTodos() {

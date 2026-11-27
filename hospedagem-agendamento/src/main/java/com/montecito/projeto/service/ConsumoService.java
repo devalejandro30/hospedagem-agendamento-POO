@@ -10,7 +10,7 @@ import java.util.List;
 public class ConsumoService {
 
     public Consumo cadastrar(Hospedagem hospedagem, Consumo consumo) {
-        if (consumo.getQtd() <= 0)
+        if (consumo.getQtde() <= 0)
             throw new QuantidadeInvalidaException("A quantidade deve ser maior que zero.");
 
         boolean ativa = hospedagem.getDataHoraEntReal() != null
@@ -30,7 +30,7 @@ public class ConsumoService {
     public double totalPorHospedagem(Hospedagem hospedagem) {
         double total = 0;
         for (Consumo c : hospedagem.getConsumos())
-            total += c.getQtd() * c.getProduto().getPreco();
+            total += c.getQtde() * c.getProduto().getPreco();
         return total;
     }
 }

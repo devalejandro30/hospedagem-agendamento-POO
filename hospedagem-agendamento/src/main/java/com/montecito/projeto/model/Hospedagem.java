@@ -11,6 +11,7 @@ public class Hospedagem {
     private int id;
     private Cliente cliente;
     private Acomodacao acomodacao;
+    private Fatura fatura;
     private List<Consumo> consumos = new ArrayList<>();
     private LocalDateTime dataHoraEntPrevista;
     private LocalDateTime dataHoraEntReal;

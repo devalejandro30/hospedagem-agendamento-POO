@@ -58,7 +58,7 @@ public class PrincipalAcomodacao {
                         if (novoPreco <= 0) {
                             System.out.println('\n' + "O preço precisa ser maior que zero!");
                         } else {
-                            umaAcomodacao.setPreco(novoPreco);
+                            umaAcomodacao.setPrecoDaDiaria(novoPreco);
                             System.out.println('\n' + "Alteração de preço efetuada com sucesso!");
                         }
                     } else {

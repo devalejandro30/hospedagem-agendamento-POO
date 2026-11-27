@@ -184,7 +184,7 @@ public class PrincipalHospedagem {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
         if (hospedagem == null) return;
 
-        double acomodacao = hospedagem.getAcomodacao().getPreco();
+        double acomodacao = hospedagem.getAcomodacao().getPrecoDaDiaria();
         double consumos = consumoService.totalPorHospedagem(hospedagem);
 
         System.out.println('\n' + "Acomodação = " + Util.formatarMoeda(acomodacao));

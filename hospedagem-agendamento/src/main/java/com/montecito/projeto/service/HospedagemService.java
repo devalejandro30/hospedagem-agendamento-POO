@@ -5,7 +5,6 @@ import com.montecito.projeto.dao.HospedagemDao;
 import com.montecito.projeto.exception.*;
 import com.montecito.projeto.model.Cliente;
 import com.montecito.projeto.model.Hospedagem;
-import com.montecito.projeto.util.FabricaDeObjetos;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -54,11 +53,14 @@ public class HospedagemService {
     }
 
     public Hospedagem remover(Integer numero){
-       var hospedagem = hospedagemDao.recuperar(numero);
-       if (hospedagem != null && hospedagem.getDataHoraEntReal() != null){
+       var hospedagem = hospedagemDao.recuperar(numero)
+               .orElseThrow(()-> new EntidadeNaoEncontradaException(
+                   "Hospedagem de número="+ numero + "não encontrada."
+               ));
+       if (hospedagem.getDataHoraEntReal() != null){
            throw new CancelamentoInvalidoException("Essa hospedagem nao pode ser cancelada");
        }
-       return hospedagemDao.remover(numero);
+       return hospedagemDao.remover(numero).orElseThrow();
     }
 
 
@@ -67,7 +69,7 @@ public class HospedagemService {
         if (hospedagem == null)
             return 0;
 
-        return hospedagem.getAcomodacao().getPreco()
+        return hospedagem.getAcomodacao().getPrecoDaDiaria()
                 + consumoService.totalPorHospedagem(hospedagem);
     }
 

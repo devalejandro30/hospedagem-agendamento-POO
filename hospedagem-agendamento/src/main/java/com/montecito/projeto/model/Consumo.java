@@ -3,13 +3,13 @@ package com.montecito.projeto.model;
 import java.time.LocalDateTime;
 
 public class Consumo {
-    private int qtd;
+    private int qtde;
     private LocalDateTime horaConsumo;
     private Produto produto;
 
 
-    public Consumo(int qtd,  Produto produto) {
-        this.qtd = qtd;
+    public Consumo(int qtde, Produto produto) {
+        this.qtde = qtde;
         this.produto = produto;
         this.horaConsumo = LocalDateTime.now();
     }
@@ -22,12 +22,12 @@ public class Consumo {
         this.horaConsumo = horaConsumo;
     }
 
-    public int getQtd() {
-        return qtd;
+    public int getQtde() {
+        return qtde;
     }
 
-    public void setQtd(int qtd) {
-        this.qtd = qtd;
+    public void setQtde(int qtde) {
+        this.qtde = qtde;
     }
 
     public Produto getProduto() {
@@ -36,7 +36,7 @@ public class Consumo {
 
     @Override
     public String toString() {
-        return "Produto = " + produto.getNome() + "  Qtd = " + qtd +
+        return "Produto = " + produto.getNome() + "  Qtd = " + qtde +
                 "  Hora = " + horaConsumo;
     }
 }

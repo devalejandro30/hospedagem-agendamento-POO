@@ -5,13 +5,13 @@ import com.montecito.projeto.dao.ClienteDao;
 import com.montecito.projeto.dao.HospedagemDao;
 import com.montecito.projeto.exception.ClienteComHospedagemException;
 import com.montecito.projeto.exception.DadosInvalidosException;
+import com.montecito.projeto.exception.EntidadeNaoEncontradaException;
 import com.montecito.projeto.model.Cliente;
 import com.montecito.projeto.util.FabricaDeObjetos;
 
 import java.util.List;
 
 public class ClienteService {
-    // injeção de dependência
 
     @Autowired
     private ClienteDao clienteDao;
@@ -30,16 +30,22 @@ public class ClienteService {
     }
 
     public Cliente remover(Integer numero) throws ClienteComHospedagemException {
-        Cliente cliente = clienteDao.recuperar(numero);
+        Cliente cliente = clienteDao.recuperar(numero).
+                orElseThrow(()-> new EntidadeNaoEncontradaException(
+                    "Cliente com número" + numero + "não encontrado."
+                ));
 
-        if (cliente != null && !hospedagemDao.recuperarPorCliente(cliente).isEmpty())
+        if (!hospedagemDao.recuperarPorCliente(cliente).isEmpty())
             throw new ClienteComHospedagemException("Clientes com hospedagens não podem ser removidos");
 
-        return clienteDao.remover(numero);
+        return clienteDao.remover(numero).orElseThrow();
     }
 
     public Cliente recuperar(Integer numero) {
-        return clienteDao.recuperar(numero);
+        return clienteDao.recuperar(numero)
+                .orElseThrow(()-> new EntidadeNaoEncontradaException(
+                    "Cliente com número=" + numero + "não encontrado."
+                ));
     }
 
     public List<Cliente> recuperarTodos() {

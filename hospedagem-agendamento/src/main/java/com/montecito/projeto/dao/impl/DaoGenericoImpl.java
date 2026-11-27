@@ -9,11 +9,33 @@ import java.lang.reflect.Method;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class DaoGenericoImpl<V> implements DaoGenerico<V> {
 
-    protected final Map<Integer, V> map = new LinkedHashMap<>();
+    protected Map<Integer, V> map = new LinkedHashMap<>();
     private int contador = 0;
+
+
+    @Override
+    public Map<Integer, V> getMap() {
+        return map;
+    }
+
+    @Override
+    public void setMap(Map<Integer, V> map) {
+        this.map = map;
+    }
+
+    @Override
+    public int getContador() {
+        return contador;
+    }
+
+    @Override
+    public void setContador(int contador) {
+        this.contador = contador;
+    }
 
     @Override
     public V cadastrar(V obj) {
@@ -40,13 +62,13 @@ public class DaoGenericoImpl<V> implements DaoGenerico<V> {
     }
 
     @Override
-    public V remover(Integer numero) {
-        return map.remove(numero);
+    public Optional<V> remover(Integer numero) {
+        return Optional.ofNullable(map.remove(numero));
     }
 
     @Override
-    public V recuperar(Integer numero) {
-        return map.get(numero);
+    public Optional <V> recuperar(Integer numero) {
+        return Optional.ofNullable(map.get(numero));
     }
 
     @Override

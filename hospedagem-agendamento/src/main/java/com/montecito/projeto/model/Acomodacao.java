@@ -5,12 +5,12 @@ import com.montecito.projeto.annotation.Id;
 public class Acomodacao {
     @Id
     private int id;
-    private int numDoQuarto;
-    private double preco;
+    private int num;
+    private double precoDaDiaria;
 
-    public Acomodacao(int numDoQuarto, double preco) {
-        this.numDoQuarto = numDoQuarto;
-        this.preco = preco;
+    public Acomodacao(int num, double preco) {
+        this.num = num;
+        this.precoDaDiaria = preco;
     }
 
     public int getId() {
@@ -22,27 +22,27 @@ public class Acomodacao {
     }
 
     public int getNumDoQuarto() {
-        return numDoQuarto;
+        return num;
     }
 
-    public void setNumDoQuarto(int numDoQuarto) {
-        this.numDoQuarto = numDoQuarto;
+    public void setNumDoQuarto(int num) {
+        this.num = num;
     }
 
-    public double getPreco() {
-        return preco;
+    public double getPrecoDaDiaria() {
+        return precoDaDiaria;
     }
 
-    public void setPreco(double preco) {
-        this.preco = preco;
+    public void setPrecoDaDiaria(double precoDaDiaria) {
+        this.precoDaDiaria = precoDaDiaria;
     }
 
     @Override
     public String toString() {
         return "Acomodacao{" +
                 "id=" + id +
-                ", numDoQuarto=" + numDoQuarto +
-                ", preco=" + preco +
+                ", numDoQuarto=" + num +
+                ", preco=" + precoDaDiaria +
                 '}';
     }
 }

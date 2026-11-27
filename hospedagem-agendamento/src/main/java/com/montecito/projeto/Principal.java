@@ -23,7 +23,7 @@ public class Principal {
 
     public static void main(String[] args) {
 
-        popularDados();
+        recuperarDados();
 
         boolean continua = true;
         while (continua) {
@@ -46,7 +46,7 @@ public class Principal {
         }
     }
 
-    private static void popularDados() {
+    private static void recuperarDados() {
 
         ClienteService clienteService = FabricaDeObjetos.getInstance(ClienteService.class);
         AcomodacaoService acomodacaoService = FabricaDeObjetos.getInstance(AcomodacaoService.class);

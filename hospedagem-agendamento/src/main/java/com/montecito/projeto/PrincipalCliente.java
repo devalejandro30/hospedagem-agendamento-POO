@@ -26,7 +26,7 @@ public class PrincipalCliente {
             System.out.println("4. Listar relação de clientes");
             System.out.println("5. Voltar");
 
-            int opcao = Console.readInt('\n' + "Digite um número entre 1 e 6:");
+            int opcao = Console.readInt('\n' + "Digite um número entre 1 e 5:");
 
             switch (opcao) {
                 case 1 -> {    // Cadastrar

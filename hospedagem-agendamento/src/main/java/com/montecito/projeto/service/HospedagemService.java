@@ -53,7 +53,7 @@ public class HospedagemService {
             throw new CheckOutInvalidoException("O check-out já foi realizado");
         }
         hospedagem.setDataHoraSaidaReal(LocalDateTime.now());
-
+        hospedagem.setFatura(new Fatura(calcularValorTotal(hospedagem)));
     }
 
     public Hospedagem remover(Integer numero){
@@ -68,19 +68,10 @@ public class HospedagemService {
     }
 
 
-    public double calcularValorTotal(Integer numero) {
-        Hospedagem h = hospedagemDao.recuperar(numero)
-                .orElseThrow(() -> new EntidadeNaoEncontradaException(
-                        "Hospedagem " + numero + " não encontrada."));
-
-        LocalDateTime entrada = h.getDataHoraEntReal() != null
-                ? h.getDataHoraEntReal() : h.getDataHoraEntPrevista();
-        LocalDateTime saida = h.getDataHoraSaidaReal() != null
-                ? h.getDataHoraSaidaReal() : h.getDataHoraSaidaPrevista();
-
-        // calculando a dif entre as datas = diarias
+    public double calcularValorTotal(Hospedagem h) {
         long diarias = Math.max(1, ChronoUnit.DAYS.between(
-                entrada.toLocalDate(), saida.toLocalDate()));
+                h.getDataHoraEntPrevista().toLocalDate(),
+                h.getDataHoraSaidaPrevista().toLocalDate()));
 
         return h.getAcomodacao().getPrecoDaDiaria() * diarias
                 + consumoService.totalPorHospedagem(h);
@@ -102,17 +93,6 @@ public class HospedagemService {
                 .orElseThrow(()-> new EntidadeNaoEncontradaException(
                     "Hospedagem com número" + numero + "não encontrada"
                 ));
-    }
-
-    public double calcularTotalPago(Hospedagem h) {
-        return h.getFaturas().stream()
-                .mapToDouble(Fatura::getValorPago)
-                .sum();
-    }
-
-    public double calcularSaldo(Integer numero) {
-        Hospedagem h = recuperar(numero);
-        return calcularValorTotal(numero) - calcularTotalPago(h);
     }
 
     public List<Hospedagem> recuperarTodos() {

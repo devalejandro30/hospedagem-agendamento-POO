@@ -30,7 +30,7 @@ public class ConsumoService {
     public double totalPorHospedagem(Hospedagem hospedagem) {
         double total = 0;
         for (Consumo c : hospedagem.getConsumos())
-            total += c.getQtde() * c.getProduto().getPreco();
+            total += c.getQtde() * c.getPreco();
         return total;
     }
 }

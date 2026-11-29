@@ -2,11 +2,7 @@ package com.montecito.projeto;
 
 import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.exception.*;
-import com.montecito.projeto.model.Acomodacao;
-import com.montecito.projeto.model.Cliente;
-import com.montecito.projeto.model.Consumo;
-import com.montecito.projeto.model.Hospedagem;
-import com.montecito.projeto.model.Produto;
+import com.montecito.projeto.model.*;
 import com.montecito.projeto.service.*;
 import com.montecito.projeto.util.Util;
 import corejava.Console;
@@ -121,9 +117,10 @@ public class PrincipalHospedagem {
 
         try {
             hospedagemService.fazerCheckOut(hospedagem);
+            Fatura f = hospedagem.getFatura();
             System.out.println('\n' + "Check-out realizado com sucesso!");
-            System.out.println("Valor total = " +
-                    Util.formatarMoeda(hospedagemService.calcularValorTotal(hospedagem.getId())));
+            System.out.println("Valor pago = " + Util.formatarMoeda(f.getValorPago()));
+            System.out.println("Data do pagamento = " + f.getDataPagamento());
         } catch (CheckOutInvalidoException e) {
             System.out.println('\n' + e.getMessage());
         }
@@ -189,7 +186,7 @@ public class PrincipalHospedagem {
 
         System.out.println('\n' + "Acomodação = " + Util.formatarMoeda(acomodacao));
         System.out.println("Consumos   = " + Util.formatarMoeda(consumos));
-        System.out.println("Total      = " + Util.formatarMoeda(hospedagemService.calcularValorTotal(hospedagem.getId())));
+        System.out.println("Total      = " + Util.formatarMoeda(hospedagemService.calcularValorTotal(hospedagem)));
     }
 
     private void listarTodas() {
@@ -232,7 +229,6 @@ public class PrincipalHospedagem {
             }
         }
     }
-
 
     // Lê o número e devolve a hospedagem, ou null (já avisando o usuário) se não existir
     private Hospedagem buscarHospedagem(String mensagem) {

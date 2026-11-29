@@ -2,17 +2,18 @@ package com.montecito.projeto.model;
 
 import com.montecito.projeto.annotation.Id;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Hospedagem {
+public class Hospedagem implements Serializable {
     @Id
     private int id;
     private Cliente cliente;
     private Acomodacao acomodacao;
     private List<Consumo> consumos = new ArrayList<>();
-    private List<Fatura> faturas = new ArrayList<>();
+    private Fatura fatura;
     private LocalDateTime dataHoraEntPrevista;
     private LocalDateTime dataHoraEntReal;
     private LocalDateTime dataHoraSaidaPrevista;
@@ -73,6 +74,14 @@ public class Hospedagem {
         this.id = id;
     }
 
+    public Fatura getFatura() {
+        return fatura;
+    }
+
+    public void setFatura(Fatura fatura) {
+        this.fatura = fatura;
+    }
+
     public void adicionarConsumo(Consumo consumo) {
         consumos.add(consumo);
     }
@@ -81,17 +90,11 @@ public class Hospedagem {
         return consumos;
     }
 
-    public void adicionarFatura(Fatura fatura){
-        faturas.add(fatura);
-    }
-
-    public List<Fatura> getFaturas() {
-        return faturas;
-    }
-
     public LocalDateTime getDataHoraSaidaEfetiva(){
         return dataHoraSaidaReal != null ? dataHoraSaidaReal : dataHoraSaidaPrevista;
     }
+
+
 
     @Override
     public String toString() {

@@ -50,7 +50,6 @@ public class AcomodacaoService {
     public List<Acomodacao> listarAcomodacoesDisponiveis(LocalDateTime entrada, LocalDateTime saida) {
         return acomodacaoDao.recuperarTodos().stream()
                 .filter(a -> hospedagemDao.recuperarPorAcomodacao(a).stream()
-                        // AcomodacaoService.listarAcomodacoesDisponiveis
                         .noneMatch(h -> entrada.isBefore(h.getDataHoraSaidaEfetiva())
                                 && saida.isAfter(h.getDataHoraEntPrevista())))
                 .toList();

@@ -1,12 +1,13 @@
 package com.montecito.projeto.model;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class Fatura {
+public class Fatura implements Serializable {
     private double valorPago;
     private LocalDateTime dataPagamento;
 
-    public Fatura(double valorPago, LocalDateTime dataPagamento) {
+    public Fatura(double valorPago) {
         this.valorPago = valorPago;
         this.dataPagamento = LocalDateTime.now();
     }
@@ -15,7 +16,7 @@ public class Fatura {
         return valorPago;
     }
 
-    public void setValorPago(double valorPago) {
-        this.valorPago = valorPago;
+    public LocalDateTime getDataPagamento() {
+        return dataPagamento;
     }
 }

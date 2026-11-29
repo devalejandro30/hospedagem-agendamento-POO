@@ -2,8 +2,10 @@ package com.montecito.projeto.model;
 
 import com.montecito.projeto.annotation.Id;
 
+import java.io.Serializable;
 
-public class Cliente {
+
+public class Cliente implements Serializable {
     @Id
     private int id;
     private String nome;

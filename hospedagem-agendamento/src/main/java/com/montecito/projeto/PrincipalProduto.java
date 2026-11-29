@@ -13,8 +13,6 @@ public class PrincipalProduto {
 
     public void principal() {
 
-        ProdutoService produtoService = new ProdutoService();
-
         Produto umProduto;
 
         boolean continua = true;

@@ -1,16 +1,19 @@
 package com.montecito.projeto.model;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class Consumo {
+public class Consumo implements Serializable {
     private int qtde;
     private LocalDateTime horaConsumo;
     private Produto produto;
+    private double preco;
 
 
     public Consumo(int qtde, Produto produto) {
         this.qtde = qtde;
         this.produto = produto;
+        this.preco = produto.getPreco();
         this.horaConsumo = LocalDateTime.now();
     }
 
@@ -32,6 +35,10 @@ public class Consumo {
 
     public Produto getProduto() {
         return produto;
+    }
+
+    public double getPreco() {
+        return preco;
     }
 
     @Override

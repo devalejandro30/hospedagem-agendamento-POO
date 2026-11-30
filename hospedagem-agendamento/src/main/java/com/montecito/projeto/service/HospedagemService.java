@@ -68,12 +68,14 @@ public class HospedagemService {
     }
 
 
-    public double calcularValorTotal(Hospedagem h) {
-        long diarias = Math.max(1, ChronoUnit.DAYS.between(
+    public long calcularDiarias(Hospedagem h) {
+        return Math.max(1, ChronoUnit.DAYS.between(
                 h.getDataHoraEntPrevista().toLocalDate(),
                 h.getDataHoraSaidaPrevista().toLocalDate()));
+    }
 
-        return h.getAcomodacao().getPrecoDaDiaria() * diarias
+    public double calcularValorTotal(Hospedagem h) {
+        return h.getAcomodacao().getPrecoDaDiaria() * calcularDiarias(h)
                 + consumoService.totalPorHospedagem(h);
     }
 

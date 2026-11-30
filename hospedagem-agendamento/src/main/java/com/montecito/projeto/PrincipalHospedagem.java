@@ -40,7 +40,7 @@ public class PrincipalHospedagem {
             System.out.println("4. Cancelar uma hospedagem");
             System.out.println("5. Registrar um consumo");
             System.out.println("6. Listar consumos de uma hospedagem");
-            System.out.println("7. Calcular valor total de uma hospedagem");
+            System.out.println("7. Ver fatura de uma hospedagem");
             System.out.println("8. Listar todas as hospedagens");
             System.out.println("9. Listar hospedagens ativas");
             System.out.println("10. Listar hospedagens de um cliente");
@@ -55,7 +55,7 @@ public class PrincipalHospedagem {
                 case 4 -> cancelar();
                 case 5 -> registrarConsumo();
                 case 6 -> listarConsumos();
-                case 7 -> calcularTotal();
+                case 7 -> verFatura();
                 case 8 -> listarTodas();
                 case 9 -> listarAtivas();
                 case 10 -> listarPorCliente();
@@ -68,21 +68,12 @@ public class PrincipalHospedagem {
     // ---------- operações ----------
 
     private void reservar() {
-        Cliente cliente = clienteService.recuperar(
-                Console.readInt('\n' + "Digite o número do cliente: "));
-        if (cliente == null) {
-            System.out.println('\n' + "Cliente não encontrado!");
-            return;
-        }
-
-        Acomodacao acomodacao = acomodacaoService.recuperar(
-                Console.readInt("Digite o número da acomodação: "));
-        if (acomodacao == null) {
-            System.out.println('\n' + "Acomodação não encontrada!");
-            return;
-        }
-
         try {
+            Cliente cliente = clienteService.recuperar(
+                    Console.readInt('\n' + "Digite o número do cliente: "));
+            Acomodacao acomodacao = acomodacaoService.recuperar(
+                    Console.readInt("Digite o número da acomodação: "));
+
             LocalDateTime entrada = Util.lerDataHora(
                     Console.readLine("Entrada prevista (dd/MM/yyyy HH:mm): "));
             LocalDateTime saida = Util.lerDataHora(
@@ -94,10 +85,11 @@ public class PrincipalHospedagem {
             System.out.println('\n' + "Hospedagem reservada com sucesso! Número = " + hospedagem.getId());
         } catch (DateTimeParseException e) {
             System.out.println('\n' + "Data/hora em formato inválido! Use dd/MM/yyyy HH:mm");
-        } catch (DatasInvalidasException | AcomodacaoIndisponivelException e) {
+        } catch (EntidadeNaoEncontradaException | DatasInvalidasException | AcomodacaoIndisponivelException e) {
             System.out.println('\n' + e.getMessage());
         }
     }
+
 
     private void fazerCheckIn() {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
@@ -116,25 +108,19 @@ public class PrincipalHospedagem {
         if (hospedagem == null) return;
 
         try {
-            hospedagemService.fazerCheckOut(hospedagem);
-            Fatura f = hospedagem.getFatura();
             System.out.println('\n' + "Check-out realizado com sucesso!");
-            System.out.println("Valor pago = " + Util.formatarMoeda(f.getValorPago()));
-            System.out.println("Data do pagamento = " + f.getDataPagamento());
+            System.out.println(hospedagem.getFatura());
         } catch (CheckOutInvalidoException e) {
             System.out.println('\n' + e.getMessage());
         }
     }
-
     private void cancelar() {
         int numero = Console.readInt('\n' + "Digite o número da hospedagem que você deseja cancelar: ");
 
         try {
-            if (hospedagemService.remover(numero) != null)
-                System.out.println('\n' + "Hospedagem cancelada com sucesso!");
-            else
-                System.out.println('\n' + "Hospedagem não encontrada!");
-        } catch (CancelamentoInvalidoException e) {
+            hospedagemService.remover(numero);
+            System.out.println('\n' + "Hospedagem cancelada com sucesso!");
+        } catch (EntidadeNaoEncontradaException | CancelamentoInvalidoException e) {
             System.out.println('\n' + e.getMessage());
         }
     }
@@ -143,19 +129,14 @@ public class PrincipalHospedagem {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
         if (hospedagem == null) return;
 
-        Produto produto = produtoService.recuperar(
-                Console.readInt("Digite o número do produto: "));
-        if (produto == null) {
-            System.out.println('\n' + "Produto não encontrado!");
-            return;
-        }
-
-        int qtd = Console.readInt("Digite a quantidade: ");
-
         try {
+            Produto produto = produtoService.recuperar(
+                    Console.readInt("Digite o número do produto: "));
+            int qtd = Console.readInt("Digite a quantidade: ");
+
             consumoService.cadastrar(hospedagem, new Consumo(qtd, produto));
             System.out.println('\n' + "Consumo registrado com sucesso!");
-        } catch (QuantidadeInvalidaException | HospedagemNaoAtivaException e) {
+        } catch (EntidadeNaoEncontradaException | QuantidadeInvalidaException | HospedagemNaoAtivaException e) {
             System.out.println('\n' + e.getMessage());
         }
     }
@@ -177,16 +158,26 @@ public class PrincipalHospedagem {
         }
     }
 
-    private void calcularTotal() {
+    private void verFatura() {
         Hospedagem hospedagem = buscarHospedagem("Digite o número da hospedagem: ");
         if (hospedagem == null) return;
 
-        double acomodacao = hospedagem.getAcomodacao().getPrecoDaDiaria();
+        long diarias = hospedagemService.calcularDiarias(hospedagem);
+        double precoDiaria = hospedagem.getAcomodacao().getPrecoDaDiaria();
         double consumos = consumoService.totalPorHospedagem(hospedagem);
 
-        System.out.println('\n' + "Acomodação = " + Util.formatarMoeda(acomodacao));
+        System.out.println('\n' + "Diárias    = " + diarias + " x " + Util.formatarMoeda(precoDiaria)
+                + " = " + Util.formatarMoeda(diarias * precoDiaria));
         System.out.println("Consumos   = " + Util.formatarMoeda(consumos));
-        System.out.println("Total      = " + Util.formatarMoeda(hospedagemService.calcularValorTotal(hospedagem)));
+
+        Fatura fatura = hospedagem.getFatura();
+        if (fatura != null) {
+            System.out.println(fatura);
+        } else {
+            System.out.println("Total parcial = "
+                    + Util.formatarMoeda(hospedagemService.calcularValorTotal(hospedagem))
+                    + " (check-out ainda não realizado)");
+        }
     }
 
     private void listarTodas() {
@@ -212,31 +203,29 @@ public class PrincipalHospedagem {
     }
 
     private void listarPorCliente() {
-        Cliente cliente = clienteService.recuperar(
-                Console.readInt('\n' + "Digite o número do cliente: "));
-        if (cliente == null) {
-            System.out.println('\n' + "Cliente não encontrado!");
-            return;
-        }
+        try {
+            Cliente cliente = clienteService.recuperar(
+                    Console.readInt('\n' + "Digite o número do cliente: "));
 
-        List<Hospedagem> hospedagens = hospedagemService.recuperarPorCliente(cliente);
+            List<Hospedagem> hospedagens = hospedagemService.recuperarPorCliente(cliente);
 
-        if (hospedagens.isEmpty())
-            System.out.println('\n' + "Esse cliente não possui hospedagens.");
-        else {
-            for (Hospedagem hospedagem : hospedagens) {
-                System.out.println(hospedagem);
-            }
+            if (hospedagens.isEmpty())
+                System.out.println('\n' + "Esse cliente não possui hospedagens.");
+            else
+                for (Hospedagem hospedagem : hospedagens)
+                    System.out.println(hospedagem);
+        } catch (EntidadeNaoEncontradaException e) {
+            System.out.println('\n' + e.getMessage());
         }
     }
 
     // Lê o número e devolve a hospedagem, ou null (já avisando o usuário) se não existir
-    private Hospedagem buscarHospedagem(String mensagem) {
-        Hospedagem hospedagem = hospedagemService.recuperar(Console.readInt('\n' + mensagem));
-
-        if (hospedagem == null)
-            System.out.println('\n' + "Hospedagem não encontrada!");
-
-        return hospedagem;
+    private Hospedagem buscarHospedagem(String num) {
+        try {
+            return hospedagemService.recuperar(Console.readInt('\n' + num));
+        } catch (EntidadeNaoEncontradaException e) {
+            System.out.println('\n' + e.getMessage());
+            return null;
+        }
     }
 }

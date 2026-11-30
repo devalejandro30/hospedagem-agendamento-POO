@@ -53,11 +53,6 @@ public class Cliente implements Serializable {
 
     @Override
     public String toString() {
-        return "Cliente{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                ", cpf='" + cpf + '\'' +
-                ", endereco='" + endereco + '\'' +
-                '}';
+        return "Cliente " + id + " | " + nome + " | CPF: " + cpf + " | Endereço: " + endereco;
     }
 }

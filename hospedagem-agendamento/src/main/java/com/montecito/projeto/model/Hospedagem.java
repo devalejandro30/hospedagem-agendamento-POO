@@ -1,6 +1,7 @@
 package com.montecito.projeto.model;
 
 import com.montecito.projeto.annotation.Id;
+import com.montecito.projeto.util.Util;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -98,13 +99,21 @@ public class Hospedagem implements Serializable {
 
     @Override
     public String toString() {
-        return "Número = " + id +
-                "  Cliente = " + cliente.getNome() +
-                "  Quarto = " + acomodacao.getNumDoQuarto() +
-                "  Entrada prevista = " + dataHoraEntPrevista +
-                "  Saída prevista = " + dataHoraSaidaPrevista +
-                "  Check-in = " + (dataHoraEntReal == null ? "pendente" : dataHoraEntReal) +
-                "  Check-out = " + (dataHoraSaidaReal == null ? "pendente" : dataHoraSaidaReal);
+        return "Hospedagem " + id + " - " + getStatus() +
+                "\n  Cliente:  " + cliente.getNome() +
+                "\n  Quarto:   " + acomodacao.getNumDoQuarto() +
+                "\n  Previsto: " + Util.formatarDataHora(dataHoraEntPrevista)
+                + " até " + Util.formatarDataHora(dataHoraSaidaPrevista) +
+                "\n  Check-in: " + Util.formatarDataHora(dataHoraEntReal) +
+                "\n  Check-out: " + Util.formatarDataHora(dataHoraSaidaReal);
+    }
+
+    public String getStatus() {
+        if (dataHoraEntReal == null)
+            return "Reservada";
+        if (dataHoraSaidaReal == null)
+            return "Em andamento";
+        return "Finalizada";
     }
 
 }

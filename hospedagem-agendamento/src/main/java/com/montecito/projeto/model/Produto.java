@@ -1,6 +1,7 @@
 package com.montecito.projeto.model;
 
 import com.montecito.projeto.annotation.Id;
+import com.montecito.projeto.util.Util;
 
 import java.io.Serializable;
 
@@ -43,10 +44,6 @@ public class Produto implements Serializable {
 
     @Override
     public String toString() {
-        return "Produto{" +
-                "id=" + id +
-                ", nome='" + nome + '\'' +
-                ", preco=" + preco +
-                '}';
+        return "Produto " + id + " | " + nome + " | " + Util.formatarMoeda(preco);
     }
 }

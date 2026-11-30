@@ -1,6 +1,7 @@
 package com.montecito.projeto.model;
 
 import com.montecito.projeto.annotation.Id;
+import com.montecito.projeto.util.Util;
 
 import java.io.Serializable;
 
@@ -41,10 +42,6 @@ public class Acomodacao implements Serializable {
 
     @Override
     public String toString() {
-        return "Acomodacao{" +
-                "id=" + id +
-                ", numDoQuarto=" + num +
-                ", preco=" + precoDaDiaria +
-                '}';
+        return "Quarto " + num + " | Diária: " + Util.formatarMoeda(precoDaDiaria);
     }
 }

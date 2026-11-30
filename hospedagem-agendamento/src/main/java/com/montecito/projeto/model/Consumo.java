@@ -1,5 +1,7 @@
 package com.montecito.projeto.model;
 
+import com.montecito.projeto.util.Util;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -43,7 +45,7 @@ public class Consumo implements Serializable {
 
     @Override
     public String toString() {
-        return "Produto = " + produto.getNome() + "  Qtd = " + qtde +
-                "  Hora = " + horaConsumo;
+        return Util.formatarDataHora(horaConsumo) + " | " + qtde + "x " + produto.getNome()
+                + " (" + Util.formatarMoeda(preco) + ") = " + Util.formatarMoeda(qtde * preco);
     }
 }

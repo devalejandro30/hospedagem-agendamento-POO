@@ -1,5 +1,7 @@
 package com.montecito.projeto.model;
 
+import com.montecito.projeto.util.Util;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -18,5 +20,11 @@ public class Fatura implements Serializable {
 
     public LocalDateTime getDataPagamento() {
         return dataPagamento;
+    }
+
+    @Override
+    public String toString() {
+        return "Valor pago: " + Util.formatarMoeda(valorPago)
+                + " | Data do pagamento: " + Util.formatarDataHora(dataPagamento);
     }
 }

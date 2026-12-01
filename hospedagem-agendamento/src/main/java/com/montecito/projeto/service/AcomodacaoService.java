@@ -25,10 +25,10 @@ public class AcomodacaoService {
     public Acomodacao cadastrar (Acomodacao acomodacao){
         var num = acomodacao.getNumDoQuarto();
         if (acomodacaoDao.existeNumeroQuarto(num)) {
-            throw new AcomodacaoJaExisteException("Essa acomodacao já existe");
+            throw new AcomodacaoJaExisteException("Essa acomodacao já existe.");
         }
         if (acomodacao.getPrecoDaDiaria() <= 0) {
-            throw new DadosInvalidosException("Preço da acomodacao precisa ser maior que zero");
+            throw new DadosInvalidosException("Preço da acomodacao precisa ser maior que zero.");
         }
 
         return acomodacaoDao.cadastrar(acomodacao);
@@ -37,11 +37,11 @@ public class AcomodacaoService {
     public Acomodacao remover(Integer numero) throws AcomodacaoEmUsoException {
         Acomodacao acomodacao = acomodacaoDao.recuperar(numero)
                 .orElseThrow(() -> new EntidadeNaoEncontradaException(
-                        "Acomodação com número " + numero + " não encontrada."));
+                        "Acomodação não encontrada "));
 
         for (Hospedagem h : hospedagemDao.recuperarPorAcomodacao(acomodacao)) {
             if (h.getDataHoraSaidaReal() == null)
-                throw new AcomodacaoEmUsoException("Acomodação já está em uso ou tem reserva futura");
+                throw new AcomodacaoEmUsoException("Acomodação já está em uso ou tem reserva futura.");
         }
 
         return acomodacaoDao.remover(numero).orElseThrow();
@@ -58,7 +58,7 @@ public class AcomodacaoService {
     public Acomodacao recuperar(Integer numero) {
         return acomodacaoDao.recuperar(numero)
                 .orElseThrow(()-> new EntidadeNaoEncontradaException(
-                    "Acomodação com número ="+ numero + "não encontrada."
+                    "Acomodação não encontrada."
                 ));
     }
 

@@ -24,14 +24,14 @@ public class HospedagemService {
         var saidaPrevista = hospedagem.getDataHoraSaidaPrevista();
 
         if (saidaPrevista.isBefore(entradaPrevista)){
-            throw new DatasInvalidasException("Data de saída precisa ser depois da  data de entrada");
+            throw new DatasInvalidasException("Data de saída precisa ser depois da  data de entrada.");
         }
 
         for (Hospedagem existente : hospedagemDao.recuperarPorAcomodacao(hospedagem.getAcomodacao())) {
             boolean conflita = hospedagem.getDataHoraEntPrevista().isBefore(existente.getDataHoraSaidaEfetiva())
                     && hospedagem.getDataHoraSaidaPrevista().isAfter(existente.getDataHoraEntPrevista());
             if (conflita)
-                throw new AcomodacaoIndisponivelException("Acomodacao indisponivel");
+                throw new AcomodacaoIndisponivelException("Acomodacao indisponivel.");
         }
         return hospedagemDao.cadastrar(hospedagem);
     }
@@ -39,7 +39,7 @@ public class HospedagemService {
     // entrada real
      public void fazerCheckIn(Hospedagem hospedagem){
         if (hospedagem.getDataHoraEntReal() != null){
-            throw new CheckInInvalidoException("O check-in já foi realizado");
+            throw new CheckInInvalidoException("O check-in já foi realizado.");
         }
         hospedagem.setDataHoraEntReal(LocalDateTime.now());
      }
@@ -50,7 +50,7 @@ public class HospedagemService {
             throw new CheckOutInvalidoException("Não é possível fazer check-out sem check-in.");
 
         if (hospedagem.getDataHoraSaidaReal() != null){
-            throw new CheckOutInvalidoException("O check-out já foi realizado");
+            throw new CheckOutInvalidoException("O check-out já foi realizado.");
         }
         hospedagem.setDataHoraSaidaReal(LocalDateTime.now());
         hospedagem.setFatura(new Fatura(calcularValorTotal(hospedagem)));
@@ -59,10 +59,10 @@ public class HospedagemService {
     public Hospedagem remover(Integer numero){
        var hospedagem = hospedagemDao.recuperar(numero)
                .orElseThrow(()-> new EntidadeNaoEncontradaException(
-                   "Hospedagem de número="+ numero + "não encontrada."
+                   "Hospedagem não encontrada."
                ));
        if (hospedagem.getDataHoraEntReal() != null){
-           throw new CancelamentoInvalidoException("Essa hospedagem nao pode ser cancelada");
+           throw new CancelamentoInvalidoException("Essa hospedagem nao pode ser cancelada.");
        }
        return hospedagemDao.remover(numero).orElseThrow();
     }
@@ -93,7 +93,7 @@ public class HospedagemService {
     public Hospedagem recuperar(Integer numero) {
         return hospedagemDao.recuperar(numero)
                 .orElseThrow(()-> new EntidadeNaoEncontradaException(
-                    "Hospedagem com número" + numero + "não encontrada"
+                    "Hospedagem não encontrada."
                 ));
     }
 

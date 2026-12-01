@@ -15,10 +15,10 @@ public class ProdutoService {
 
     public Produto cadastrar(Produto produto){
         if ((produto.getNome() == null || produto.getNome().isBlank())){
-            throw new DadosInvalidosException("Produto precisa ter algum nome");
+            throw new DadosInvalidosException("Produto precisa ter algum nome.");
         }
         if (produto.getPreco() <= 0){
-            throw new DadosInvalidosException("Produto precisa ter valor maior que zero");
+            throw new DadosInvalidosException("Produto precisa ter valor maior que zero.");
         }
         return produtoDao.cadastrar(produto);
     }
@@ -26,14 +26,14 @@ public class ProdutoService {
     public Produto remover(Integer numero) {
         return produtoDao.remover(numero)
                 .orElseThrow(()-> new EntidadeNaoEncontradaException(
-                    "Prduto de número"+ numero + "não encontrado"
+                    "Produto não encontrado."
                 ));
     }
 
     public Produto recuperar(Integer numero) {
         return produtoDao.recuperar(numero)
                 .orElseThrow(()-> new EntidadeNaoEncontradaException(
-                        "Prduto de número"+ numero + "não encontrado"
+                        "Produto não encontrado."
                 ));
     }
 

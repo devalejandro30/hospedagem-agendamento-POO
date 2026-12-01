@@ -32,11 +32,11 @@ public class ClienteService {
     public Cliente remover(Integer numero) throws ClienteComHospedagemException {
         Cliente cliente = clienteDao.recuperar(numero).
                 orElseThrow(()-> new EntidadeNaoEncontradaException(
-                    "Cliente com número" + numero + " não encontrado."
+                    "Cliente não encontrado."
                 ));
 
         if (!hospedagemDao.recuperarPorCliente(cliente).isEmpty())
-            throw new ClienteComHospedagemException("Clientes com hospedagens não podem ser removidos");
+            throw new ClienteComHospedagemException("Clientes com hospedagens não podem ser removidos.");
 
         return clienteDao.remover(numero).orElseThrow();
     }
@@ -44,7 +44,7 @@ public class ClienteService {
     public Cliente recuperar(Integer numero) {
         return clienteDao.recuperar(numero)
                 .orElseThrow(()-> new EntidadeNaoEncontradaException(
-                    "Cliente com número=" + numero + " não encontrado."
+                    "Cliente não encontrado."
                 ));
     }
 

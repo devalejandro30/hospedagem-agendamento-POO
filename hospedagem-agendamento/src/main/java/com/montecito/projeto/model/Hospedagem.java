@@ -95,8 +95,6 @@ public class Hospedagem implements Serializable {
         return dataHoraSaidaReal != null ? dataHoraSaidaReal : dataHoraSaidaPrevista;
     }
 
-
-
     @Override
     public String toString() {
         return "Hospedagem " + id + " - " + getStatus() +

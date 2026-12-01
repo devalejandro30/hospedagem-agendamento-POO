@@ -5,7 +5,6 @@ import com.montecito.projeto.model.Cliente;
 
 import java.util.Objects;
 
-
 public class ClienteDaoImpl extends DaoGenericoImpl<Cliente> implements ClienteDao {
     @Override
     public Boolean buscaPorCpf(Cliente cliente) {

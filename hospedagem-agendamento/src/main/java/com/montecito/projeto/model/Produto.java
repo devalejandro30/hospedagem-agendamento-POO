@@ -5,7 +5,6 @@ import com.montecito.projeto.util.Util;
 
 import java.io.Serializable;
 
-
 public class Produto implements Serializable {
     @Id
     private int id;
@@ -32,8 +31,6 @@ public class Produto implements Serializable {
     public void setPreco(double preco) {
         this.preco = preco;
     }
-
-
     public int getId() {
         return id;
     }

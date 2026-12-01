@@ -23,6 +23,8 @@ public class ClienteService {
             throw new DadosInvalidosException("O nome não pode ser vazio.");
         if (cliente.getEndereco() == null || cliente.getEndereco().isBlank())
             throw new DadosInvalidosException("O endereço não pode ser vazio.");
+        if (cliente.getCpf() == null || !cliente.getCpf().matches("\\d{11}"))
+            throw new DadosInvalidosException("O CPF deve conter 11 dígitos numéricos.");
         if (clienteDao.buscaPorCpf(cliente))
             throw new DadosInvalidosException("Um cliente com esse CPF já foi cadastrado.");
 

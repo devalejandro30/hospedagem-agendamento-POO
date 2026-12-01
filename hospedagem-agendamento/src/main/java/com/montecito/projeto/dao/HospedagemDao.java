@@ -6,7 +6,6 @@ import com.montecito.projeto.model.Hospedagem;
 
 import java.util.List;
 
-
 public interface HospedagemDao extends DaoGenerico<Hospedagem> {
 
     void listaHospedagensPorCliente(Cliente cliente);

@@ -11,7 +11,6 @@ public interface DaoGenerico <V>{
     int getContador();
     void setContador(int contador);
 
-
     V cadastrar(V obj);
     Optional<V> remover(Integer numero);
     Optional<V> recuperar(Integer numero);

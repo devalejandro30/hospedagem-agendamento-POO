@@ -2,6 +2,7 @@ package com.montecito.projeto;
 
 import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.exception.DadosInvalidosException;
+import com.montecito.projeto.exception.EntidadeNaoEncontradaException;
 import com.montecito.projeto.model.Produto;
 import com.montecito.projeto.service.ProdutoService;
 import corejava.Console;
@@ -43,9 +44,8 @@ public class PrincipalProduto {
                     int numero = Console.readInt('\n' +
                             "Digite o número do produto que você deseja alterar: ");
 
-                    umProduto = produtoService.recuperar(numero);
-
-                    if (umProduto != null) {
+                    try {
+                        umProduto = produtoService.recuperar(numero);
                         System.out.println('\n' + "O que você deseja alterar?");
                         System.out.println('\n' + "1. Nome");
                         System.out.println("2. Preço");
@@ -75,18 +75,19 @@ public class PrincipalProduto {
                             }
                             default -> System.out.println('\n' + "Opção inválida!");
                         }
-                    } else {
-                        System.out.println('\n' + "Produto não encontrado!");
+                    } catch (EntidadeNaoEncontradaException e) {
+                        System.out.println('\n' + e.getMessage());
                     }
                 }
                 case 3 -> {    // Remover
                     int numero = Console.readInt('\n' +
                             "Digite o número do produto que você deseja remover: ");
-
-                    if (produtoService.remover(numero) != null)
+                    try {
+                        produtoService.remover(numero);
                         System.out.println('\n' + "Produto removido com sucesso!");
-                    else
-                        System.out.println('\n' + "Produto não encontrado!");
+                    } catch (EntidadeNaoEncontradaException e){
+                        System.out.println('\n' + e.getMessage());
+                    }
                 }
                 case 4 -> {    // Listar tudo
                     if (produtoService.vazio())

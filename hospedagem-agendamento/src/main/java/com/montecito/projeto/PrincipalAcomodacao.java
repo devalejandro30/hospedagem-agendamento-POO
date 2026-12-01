@@ -4,6 +4,7 @@ import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.exception.AcomodacaoEmUsoException;
 import com.montecito.projeto.exception.AcomodacaoJaExisteException;
 import com.montecito.projeto.exception.DadosInvalidosException;
+import com.montecito.projeto.exception.EntidadeNaoEncontradaException;
 import com.montecito.projeto.model.Acomodacao;
 import com.montecito.projeto.service.AcomodacaoService;
 import com.montecito.projeto.util.Util;
@@ -50,9 +51,8 @@ public class PrincipalAcomodacao {
                     int numero = Console.readInt('\n' +
                             "Digite o número da acomodação que você deseja alterar: ");
 
-                    umaAcomodacao = acomodacaoService.recuperar(numero);
-
-                    if (umaAcomodacao != null) {
+                    try {
+                        umaAcomodacao = acomodacaoService.recuperar(numero);
                         double novoPreco = Console.readDouble("Digite o novo preço: ");
 
                         if (novoPreco <= 0) {
@@ -61,8 +61,8 @@ public class PrincipalAcomodacao {
                             umaAcomodacao.setPrecoDaDiaria(novoPreco);
                             System.out.println('\n' + "Alteração de preço efetuada com sucesso!");
                         }
-                    } else {
-                        System.out.println('\n' + "Acomodação não encontrada!");
+                    } catch (EntidadeNaoEncontradaException e){
+                        System.out.println('\n' + e.getMessage());
                     }
                 }
                 case 3 -> {    // Remover
@@ -70,11 +70,9 @@ public class PrincipalAcomodacao {
                             "Digite o número da acomodação que você deseja remover: ");
 
                     try {
-                        if (acomodacaoService.remover(numero) != null)
-                            System.out.println('\n' + "Acomodação removida com sucesso!");
-                        else
-                            System.out.println('\n' + "Acomodação não encontrada!");
-                    } catch (AcomodacaoEmUsoException e) {
+                        acomodacaoService.remover(numero);
+                        System.out.println('\n' + "Acomodação removida com sucesso!");
+                    } catch (EntidadeNaoEncontradaException | AcomodacaoEmUsoException e) {
                         System.out.println('\n' + e.getMessage());
                     }
                 }

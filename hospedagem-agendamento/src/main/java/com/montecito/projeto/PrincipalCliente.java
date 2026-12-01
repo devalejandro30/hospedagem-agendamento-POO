@@ -3,6 +3,7 @@ package com.montecito.projeto;
 import com.montecito.projeto.annotation.Autowired;
 import com.montecito.projeto.exception.ClienteComHospedagemException;
 import com.montecito.projeto.exception.DadosInvalidosException;
+import com.montecito.projeto.exception.EntidadeNaoEncontradaException;
 import com.montecito.projeto.model.Cliente;
 import com.montecito.projeto.service.ClienteService;
 import corejava.Console;
@@ -45,9 +46,10 @@ public class PrincipalCliente {
                     int numero = Console.readInt('\n' +
                             "Digite o número do cliente que você deseja alterar: ");
 
-                    umCliente = clienteService.recuperar(numero);
 
-                    if (umCliente != null) {
+                    try {
+                        umCliente = clienteService.recuperar(numero);
+
                         System.out.println('\n' + "O que você deseja alterar?");
                         System.out.println('\n' + "1. Nome");
                         System.out.println("2. Endereço");
@@ -67,8 +69,8 @@ public class PrincipalCliente {
                             }
                             default -> System.out.println('\n' + "Opção inválida!");
                         }
-                    } else {
-                        System.out.println('\n' + "Cliente não encontrado!");
+                    } catch(EntidadeNaoEncontradaException e) {
+                        System.out.println('\n' + e.getMessage());
                     }
                 }
                 case 3 -> {    // Remover
@@ -76,11 +78,9 @@ public class PrincipalCliente {
                             "Digite o número do cliente que você deseja remover: ");
 
                     try {
-                        if (clienteService.remover(numero) != null)
-                            System.out.println('\n' + "Cliente removido com sucesso!");
-                        else
-                            System.out.println('\n' + "Cliente não encontrado!");
-                    } catch (ClienteComHospedagemException e) {
+                        clienteService.remover(numero);
+                        System.out.println('\n' + "Cliente removido com sucesso!");
+                    } catch (EntidadeNaoEncontradaException | ClienteComHospedagemException e) {
                         System.out.println('\n' + e.getMessage());
                     }
                 }

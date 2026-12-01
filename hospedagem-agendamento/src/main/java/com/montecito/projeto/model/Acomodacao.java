@@ -42,6 +42,6 @@ public class Acomodacao implements Serializable {
 
     @Override
     public String toString() {
-        return "Quarto " + num + " | Diária: " + Util.formatarMoeda(precoDaDiaria);
+        return "Acomodação " + id + " | Quarto " + num + " | Diária: " + Util.formatarMoeda(precoDaDiaria);
     }
 }
